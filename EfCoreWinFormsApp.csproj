@@ -1,0 +1,100 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <ApplicationIcon>Assets\emms.ico</ApplicationIcon>
+
+    <!-- App identity (change app name to DPDS) -->
+    <AssemblyName>DPDS</AssemblyName>
+    <RootNamespace>EfCoreWinFormsApp</RootNamespace>
+    <Product>DPDS</Product>
+    <AssemblyTitle>DPDS</AssemblyTitle>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="EfCoreWinFormsApp.Tests\**;obj\**;bin\**" />
+    <EmbeddedResource Include="**\*.resx" Exclude="EfCoreWinFormsApp.Tests\**;obj\**;bin\**" />
+    <None Include="**\*.config;**\*.json" Exclude="obj\**;bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="EfCoreWinFormsApp.Tests\**" />
+    <EmbeddedResource Remove="EfCoreWinFormsApp.Tests\**" />
+    <None Remove="EfCoreWinFormsApp.Tests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Form1.cs" />
+    <Compile Remove="Form1.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Remove="Form1.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="EfCoreWinFormsApp.Tests\MockDevice.cs" />
+    <Compile Include="EfCoreWinFormsApp.Tests\NcDataTransmitterTests.cs" />
+    <Compile Include="EfCoreWinFormsApp.Tests\PanaFileDataSenderTests.cs" />
+    <Compile Include="EfCoreWinFormsApp.Tests\PanasonicFrameBuilderTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\emms.ico" />
+    <Content Include="EfCoreWinFormsApp.Tests\README.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <!-- Added for configuration support used by BusinessLogic/Formatting/NcDataLineFormatter.cs -->
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Control.Draggable\Control.Draggable.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="logs\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="EfCoreWinFormsApp.Tests\EfCoreWinFormsApp.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Remove the duplicate designer from compilation but keep it as a file in the repo -->
+    <Compile Remove="Login.Designer1.cs" />
+  </ItemGroup>
+
+</Project>
